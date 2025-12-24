@@ -1,0 +1,252 @@
+/* --- NAVBAR GLASSMORPHISM (Floating Style) --- */
+#main-portfolio {
+    display: none; /* INI KUNCINYA: Wajib disembunyikan dulu */
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+/* 1. KONDISI AWAL (Top of Page) */
+.navbar {
+    position: fixed;
+    top: 30px;              /* Jarak awal agak jauh dari atas */
+    left: 50%;
+    transform: translateX(-50%); /* Rata tengah */
+    
+    width: 85%;             /* Lebar awal lebih pendek (manis) */
+    max-width: 1000px;
+    height: 70px;
+    
+    /* EFEK KACA / BLUR (Sesuai request) */
+    background: rgba(30, 30, 30, 0.4); /* Hitam transparan (bukan pekat) */
+    backdrop-filter: blur(20px);       /* Ini yang bikin efek blur di belakang */
+    -webkit-backdrop-filter: blur(20px); /* Support untuk Safari */
+    
+    /* Border tipis biar kelihatan mewah */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    
+    border-radius: 50px;    /* Awalnya LENGKUNG (Kapsul) */
+    z-index: 1000;
+    
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); /* Animasi halus */
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 2. KONDISI SAAT DI-SCROLL (Floating Sticky) */
+.navbar.scrolled {
+    /* Posisi */
+    top: 10px;              /* Jarak dari atas diperkecil biar makin nempel */
+    
+    /* UKURAN (Ini yang Anda minta) */
+    width: 99%;             /* Hampir 100% memenuhi layar */
+    max-width: 100%;        /* Hapus batasan lebar */
+    height: 80px;           /* Sedikit lebih tinggi biar gagah */
+    
+    /* Sudut Siku Lembut */
+    border-radius: 12px;    /* Sudut kecil (tidak tajam, tidak bulat banget) */
+    
+    /* Tampilan (Tetap Blur/Kaca) */
+    background: rgba(20, 20, 20, 0.8); 
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: none;       /* Hilangkan border atas biar seolah menyatu */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+
+/* Container dalam navbar */
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 30px;
+}
+
+/* --- LOGO & LINK STYLE (Tetap Noir) --- */
+.logo {
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    
+    /* TAMBAHAN PENTING: */
+    text-decoration: none; /* Hilangkan garis bawah link */
+    cursor: pointer;       /* Ubah kursor jadi jari telunjuk saat disorot */
+    transition: transform 0.3s ease; /* Efek animasi sedikit */
+}
+
+/* Efek saat Logo Disorot Mouse (Opsional, biar makin keren) */
+.logo:hover {
+    transform: scale(1.05); /* Membesar sedikit */
+    text-shadow: 0 0 20px rgba(255,255,255,0.8); /* Glow makin terang */
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #aaa; /* Abu-abu */
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+.nav-links a:hover {
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255,255,255,0.5);
+}
+
+/* Tombol Kanan (CTA) */
+.nav-btn {
+    background: rgba(255, 255, 255, 0.1); /* Transparan */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 30px; /* Tombol dalam tetap kapsul biar kontras */
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.nav-btn:hover {
+    background: #fff;
+    color: #000;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+/* --- HERO SECTION --- */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 10%;
+    position: relative;
+    
+    /* --- UPDATE BACKGROUND JADI HALUS (SMOOTH) --- */
+    background-color: #000; /* Warna dasar hitam */
+
+    /* Kita HANYA pakai satu lapisan: Gradasi Linear yang halus */
+    background-image: linear-gradient(to right, 
+        #252525 0%,    /* KIRI: Sumber cahaya abu-abu (lebih halus dari sebelumnya) */
+        #0c0c0c 35%,   /* TRANSISI: Memudar dengan lembut di sepertiga layar */
+        #000000 85%    /* KANAN: Dominasi hitam pekat */
+    );
+
+    /* Karena cuma gradasi, setting ini jadi lebih simpel */
+    background-size: cover;
+    background-repeat: no-repeat;
+    
+    /* Pastikan box-shadow lama BENAR-BENAR SUDAH DIHAPUS agar cahayanya keluar */
+    /* box-shadow: none; */ 
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+/* Gaya Teks Baris 1 (Hello) */
+.hero-text {
+    font-family: var(--font-main); /* Font Inter */
+    font-size: 3rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 10px 0;
+    line-height: 1.2;
+}
+
+/* Gaya Teks Baris 2 (Welcome) */
+.hero-sub {
+    font-family: var(--font-main);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: #888; /* Abu-abu */
+    margin: 0 0 30px 0;
+}
+
+/* Gaya Teks Baris 3 (I'm Andika) */
+.hero-intro {
+    font-family: var(--font-code); /* Font Coding */
+    font-size: 1.2rem;
+    color: var(--accent-color); /* Putih Terang / Aksen */
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+/* Kursor Ketik (Garis Kedip) */
+.cursor-blink {
+    display: inline-block;
+    color: #fff; /* Warna kursor Putih */
+    font-weight: bold;
+    margin-left: 2px;
+    animation: blink 1s step-end infinite; /* Perintah kedip */
+}
+
+/* --- UPDATE BAGIAN SCROLL INDICATOR --- */
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%; /* Posisi tengah */
+    transform: translateX(-50%); /* Koreksi tengah */
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    
+    opacity: 0; /* Awalnya sembunyi */
+    /* Animasi muncul (fadeIn) dijalankan setelah 4 detik */
+    animation: fadeIn 1s ease forwards;
+    animation-delay: 4s; 
+}
+
+.scroll-text {
+    font-family: var(--font-main);
+    font-size: 0.75rem;
+    color: #444; /* Abu-abu samar (sesuai request) */
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    font-weight: 500;
+    
+    /* Tambahan: Teksnya ikut berkedip pelan biar estetik */
+    animation: blink 3s infinite; 
+}
+
+.arrow-icon {
+    font-size: 1.2rem;
+    color: #666; /* Panah abu-abu juga */
+    animation: bounceBlink 2s infinite;
+}
+
+/* 1. Definisi Kedip (Untuk Kursor |) */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* 2. Definisi Muncul Pelan (Untuk Scroll Indicator) */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, 10px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* 3. Definisi Panah Naik Turun */
+@keyframes bounceBlink {
+    0%, 100% { opacity: 1; transform: translateY(0); }
+    50% { opacity: 0.3; transform: translateY(5px); }
+}
+

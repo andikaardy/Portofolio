@@ -1,0 +1,220 @@
+/* CONTAINER UTAMA */
+#login-screen {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: #000;
+    /* Background gambar patung (tetap pakai yang lama) */
+    background-image: url('../aset/bglogin.jpg'); 
+    background-size: cover;
+    background-position: center;
+    /* Overlay gelap biar tulisan terbaca */
+    box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.7); 
+}
+
+.noir-container {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Pastikan semua rata tengah */
+}
+
+/* --- 1. ANIMASI JUDUL UTAMA --- */
+.typing-wrapper {
+    display: inline-block;
+    border-right: 3px solid #fff; /* Ini kursornya */
+    padding-right: 5px;
+    margin-bottom: 20px;
+    
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    
+    /* PERUBAHAN DI SINI: Ganti 'blink' jadi 'blinkBorder' */
+    animation: typing 3s steps(30, end) forwards, blinkBorder 0.75s step-end infinite;
+}
+
+.typing-text {
+    font-family: var(--font-code);
+    font-size: 2.5rem; /* Ukuran besar */
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+
+/* Hilangkan kursor judul setelah selesai ngetik (opsional, biar rapi) */
+.typing-wrapper.done { border-right: none; }
+
+/* --- 2. ANIMASI SUBTITLE --- */
+.subtitle-wrapper {
+    margin-bottom: 40px;
+    display: inline-block;
+    
+    width: 0; 
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 2px solid transparent; 
+
+    /* PERUBAHAN DI SINI: Ganti 'blink' jadi 'blinkBorder' */
+    animation: typingSubtitle 2.5s steps(40, end) forwards, blinkBorder 0.75s step-end infinite;
+    animation-delay: 3.2s; 
+}
+.typing-subtitle {
+    font-family: var(--font-main);
+    font-size: 1rem;
+    color: #aaa; /* Abu-abu */
+    margin: 0;
+}
+
+/* Aktifkan warna kursor subtitle hanya saat animasinya jalan */
+@keyframes typingSubtitle {
+    0% { width: 0; border-right-color: #aaa; }
+    99% { border-right-color: #aaa; }
+    100% { width: 100%; border-right-color: transparent; } /* Hilang di akhir */
+}
+
+
+/* --- 3. INPUT AREA --- */
+.input-group {
+    position: relative;
+    width: 300px;
+    margin-bottom: 30px;
+    
+    /* Awalnya Transparan (Invisible) */
+    opacity: 0;
+    transform: translateY(10px);
+    
+    /* Muncul perlahan SETELAH subtitle selesai (3.2s + 2.5s = 5.7s) */
+    animation: fadeInInput 1s ease forwards;
+    animation-delay: 6s; /* Muncul di detik ke-6 */
+}
+
+/* Input Polos */
+.minimal-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-family: var(--font-main);
+    font-size: 1.2rem;
+    text-align: center;
+    padding: 10px 0;
+    outline: none;
+}
+
+.minimal-input::placeholder {
+    color: #555; /* Placeholder gelap */
+    font-style: italic;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+/* Garis Bawah (Underline) */
+.underline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #333; /* Warna garis default (gelap/samar) */
+    transform: scaleX(0); /* Awalnya garis panjangnya 0 (hilang) */
+    transition: transform 0.4s ease, background 0.4s ease;
+}
+
+/* EFEK HOVER & FOKUS (Garis Muncul) */
+/* Saat mouse kena area input ATAU saat ngetik */
+.input-group:hover .underline,
+.minimal-input:focus ~ .underline {
+    transform: scaleX(1); /* Garis memanjang penuh */
+    background: #fff;     /* Warna jadi putih terang */
+}
+
+.input-group:hover .minimal-input::placeholder {
+    color: #888; /* Placeholder jadi lebih terang dikit */
+}
+
+
+/* --- 4. TOMBOL ENTER (Hidden Awalnya) --- */
+.pill-button {
+    background: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+    padding: 12px 40px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: var(--font-main);
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.pill-button:hover {
+    background: #fff;
+    color: #000;
+    box-shadow: 0 0 15px rgba(255,255,255,0.4);
+}
+
+/* Kelas untuk menyembunyikan tombol */
+.hidden-btn {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+/* Kelas untuk memunculkan tombol */
+.show-btn {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* --- KEYFRAMES --- */
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+@keyframes fadeInInput {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .typing-text { font-size: 5vw; }
+    .typing-subtitle { font-size: 3.5vw; }
+    .input-group { width: 80%; }
+}
+
+@media (max-width: 768px) {
+    /* 1. Kecilkan Font Judul agar muat 1 baris */
+    .typing-text {
+        font-size: 1.5rem; /* Ukuran font lebih kecil */
+    }
+
+    /* 2. Subtitle juga dikecilkan */
+    .typing-subtitle {
+        font-size: 0.9rem;
+    }
+
+    /* 3. Kolom Input Nama dipaskan */
+    .input-group {
+        width: 80%; /* Jangan fix pixel, pakai persen */
+    }
+
+    /* 4. Sesuaikan wrapper agar tidak geser */
+    .noir-container {
+        padding: 0 15px; /* Jarak aman kiri kanan */
+        width: 100%;
+    }
+}

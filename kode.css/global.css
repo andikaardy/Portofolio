@@ -1,0 +1,116 @@
+/* FILE: css/global.css */
+
+/* --- 1. VARIABEL WARNA --- */
+:root {
+    /* TEMA DEFAULT: DARK (Hacker Style) */
+    --bg-color: #0d1117;
+    --card-bg: #161b22;
+    --text-color: #c9d1d9;
+    --accent-color: #00ff00; /* Hijau Terminal */
+    --border-color: #30363d;
+    /* Warna wadah tombol saat gelap */
+    --toggle-bg: #2d2d2d; 
+    
+    /* UPDATE BAGIAN FONT INI: */
+    --font-main: 'Inter', sans-serif;           /* Untuk tombol/teks biasa */
+    --font-code: 'JetBrains Mono', monospace;   /* Untuk efek ketik/hacker */
+}
+
+body.light-mode {
+    /* TEMA LIGHT (Apple Style) */
+    --bg-color: #f5f5f7;
+    --card-bg: #ffffff;
+    --text-color: #1d1d1f;
+    --accent-color: #0071e3; /* Biru Apple */
+    --border-color: #d2d2d7;
+    /* Warna wadah tombol saat terang (biru langit) */
+    --toggle-bg: #87CEEB;
+}
+
+/* --- 2. GLOBAL STYLE --- */
+body {
+    margin: 0;
+    background-color: var(--bg-color); 
+    color: var(--text-color);
+    font-family: -apple-system, BlinkMacSystemFont, monospace;
+    transition: background-color 0.4s, color 0.4s;
+    overflow-x: hidden;
+}
+
+/* --- 3. TOMBOL TOGGLE DENGAN GAMBAR --- */
+
+/* Pembungkus agar posisi di pojok kanan atas */
+.theme-switch-wrapper {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+}
+
+/* Ukuran area tombol */
+.theme-switch {
+    display: inline-block;
+    height: 34px;
+    position: relative;
+    width: 60px;
+}
+
+/* Sembunyikan checkbox asli */
+.theme-switch input {
+    display: none;
+}
+
+/* WADAH/TRACK TOMBOL (Bagian Lonjong) */
+.slider {
+    background-color: var(--toggle-bg); /* Warnanya berubah ikut tema */
+    bottom: 0;
+    cursor: pointer;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: .4s;
+    border-radius: 34px;
+    border: 1px solid var(--border-color);
+}
+
+/* SI BULAT / LINGKARAN GESER (Ini bagian kuncinya!) */
+.slider:before {
+    content: "";
+    position: absolute;
+    /* Ukuran si bulat */
+    height: 30px;
+    width: 30px;
+    /* Posisi awal di kiri */
+    left: 2px;
+    bottom: 2px;
+    border-radius: 50%; /* Biar bentuknya bulat */
+    transition: .4s; /* Efek animasi geser halus */
+    
+    /* --- MEMASUKKAN GAMBAR BULAN --- */
+    background-color: transparent; /* Hapus warna latar putih */
+    background-image: url('../aset/moon.png'); /* Panggil gambar bulan */
+    background-size: cover; /* Gambar memenuhi lingkaran */
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/* SAAT TOMBOL DI-KLIK (Pindah ke Mode Terang) */
+input:checked + .slider:before {
+    /* Geser si bulat ke kanan */
+    transform: translateX(26px);
+    
+    /* --- GANTI JADI GAMBAR MATAHARI --- */
+    background-image: url('../aset/sun.png');
+    
+    /* Opsional: Efek putar saat geser biar keren */
+    transform: translateX(26px) rotate(360deg);
+}
+
+html {
+    scroll-behavior: smooth;
+    
+    /* PENTING: Jarak aman dari atas */
+    /* Supaya pas scroll berhenti, judulnya tidak ketutupan Navigasi */
+    scroll-padding-top: 100px; 
+}

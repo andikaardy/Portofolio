@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andika Ardiyansah | Portfolio</title>
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="kode.css/style.css">
+</head>
+<body>
+
+<div id="login-screen">
+    <div class="noir-container">
+        
+        <div class="typing-wrapper">
+            <h1 class="typing-text">Andika Ardiyansah</h1>
+        </div>
+
+        <div class="subtitle-wrapper">
+            <p class="typing-subtitle">Identification required. Please enter your name to proceed</p>
+        </div>
+        
+        <div class="input-group fade-in-delay">
+            <input type="text" id="usernameInput" class="minimal-input" placeholder="Your name" autocomplete="off">
+            <div class="underline"></div>
+        </div>
+
+        <button id="enterBtn" class="pill-button hidden-btn">ACCESS SYSTEM</button>
+    </div>
+</div>
+
+    <div id="main-portfolio">
+    
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            
+            <a href="#" class="logo">
+            ANDIKAARDY.
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+            </ul>
+
+            <a href="assets/cv-andika.pdf" download="CV_Andika_Ardiyansah" class="nav-btn">
+                <i class="ph ph-download-simple">  CV</i>
+
+                <div class="hamburger" id="hamburgerBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                
+            </a>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 id="line1" class="hero-text"></h1>
+            
+            <h2 id="line2" class="hero-sub"></h2>
+        </div>
+
+        <div class="scroll-indicator fade-in-delayed">
+            <span class="scroll-text">PLEASE SCROLL DOWN</span>
+            <div class="arrow-icon">↓</div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+    <div class="about-container">
+        
+        <div class="identity-wrapper">
+            
+            <div class="about-visual">
+                <div class="photo-frame">
+                    <img src="aset/Fotoprofil.png" alt="Profile Photo" class="profile-img">
+                    
+                    <div class="corner-border top-left"></div>
+                    <div class="corner-border top-right"></div>
+                    <div class="corner-border bottom-left"></div>
+                    <div class="corner-border bottom-right"></div>
+                </div>
+            </div>
+
+            <div class="identity-content">
+                <span class="section-tag">01 // IDENTITY_FILE</span>
+                
+                <h2 class="section-title">Behind the <span class="highlight">Terminal.</span></h2>
+                
+                <p class="about-desc">
+                    I am <span class="code-highlight">Andika Ardiyansah</span>, an Information Systems student with a strong foundation in Network Engineering. 
+                    I focus on building secure and efficient digital infrastructures.
+                </p>
+                
+                <p class="about-desc">
+                    Armed with an <span style="color:#fff; font-weight:600;">MTCNA certification</span>, I integrate networking expertise with C++ and Java programming. 
+                    My goal is to become a <i>Cyber Security Analyst</i> dedicated to system resilience.
+                </p>
+
+                <div style="margin-top: 20px;">
+                    <span style="font-family: var(--font-code); color: #4CAF50; font-size: 0.9rem;">
+                        ● Available for Projects in Indonesia (JKT)
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bento-grid">
+            
+            <div class="glass-box education">
+                <div class="box-title">
+                    <span>EDUCATION</span>
+                    <span style="opacity:0.5;">// ACADEMIC</span>
+                </div>
+                <ul class="info-list">
+                    <li class="info-item">
+                        <span class="item-name">Universitas Pamulang</span>
+                        <span class="item-sub">S1 Sistem Informasi | Current</span>
+                    </li>
+                    <li class="info-item">
+                        <span class="item-name">SMK Wiworotomo Purwokerto</span>
+                        <span class="item-sub">Teknik Komputer & Jaringan (TKJ)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="glass-box certification">
+                <div class="box-title">
+                    <span>CERTIFICATIONS</span>
+                    <span style="opacity:0.5;">// LICENSED</span>
+                </div>
+                <ul class="info-list">
+                    <li class="info-item">
+                        <span class="item-name">MTCNA (MikroTik)</span>
+                        <span class="item-sub">Certified Network Associate</span>
+                    </li>
+                    <li class="info-item">
+                        <span class="item-name">BNSP Competency</span>
+                        <span class="item-sub">Junior Web Developer / Network Tech</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="glass-box training-section">
+            <div class="box-title">
+                <span>DEVELOPMENT & TRAINING</span>
+                <span style="opacity:0.5;">// CLICK TO VERIFY ↗</span>
+            </div>
+            
+            <div class="training-list">
+                <a href="#" target="_blank" class="training-link">
+                    <span class="t-name">Cyber Security Fundamentals</span>
+                    <span class="t-year">2025</span>
+                    <span class="t-icon">➔</span>
+                </a>
+
+                <a href="#" target="_blank" class="training-link">
+                    <span class="t-name">Web Penetration Testing Workshop</span>
+                    <span class="t-year">2024</span>
+                    <span class="t-icon">➔</span>
+                </a>
+
+                <a href="#" target="_blank" class="training-link">
+                    <span class="t-name">Python for Security Professionals</span>
+                    <span class="t-year">2024</span>
+                    <span class="t-icon">➔</span>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+    <div style="height: 100vh;"></div>
+
+</div>
+
+    <script src="kode.js/app.js"></script>
+    <script src="kode.js/navigasi.js"></script>
+</body>
+</html>
